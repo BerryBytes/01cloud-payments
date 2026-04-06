@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Invoice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quattrocento+Sans&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quattrocento Sans', sans-serif;
+      line-height: 0.75;
+      font-size: 20px;
+    }
+
+    .flex {
+      display: flex;
+      align-items: flex-end;
+    }
+
+    div {
+      width: 95%;
+      margin: 5px auto;
+    }
+
+    .text-r {
+      text-align: right;
+    }
+
+    .divider {
+      width: 100%;
+      margin: auto;
+      background-color: #77889957;
+      height: 5px;
+      border-radius: 1px;
+    }
+
+    .pl-5 {
+      padding: 0 0 0 5%;
+    }
+
+    .mt-25 {
+      margin-top: 25px;
+    }
+
+    .pl-5 > p {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .page {
+      page-break-before: always;
+    }
+
+    .right-header {
+      color: lightslategray;
+      text-align: right;
+      width: inherit;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+    }
+
+    th, td {
+      padding: 10px 5px;
+    }
+
+    tr {
+      border-bottom: 1px solid lightslategray;
+    }
+
+    tbody > tr:nth-last-child(3) > td {
+      padding-top: 25px;
+    }
+
+    tbody > tr:nth-last-child(3) {
+      border-bottom: 0px;
+    }
+
+    tbody > tr:nth-last-child(2) {
+      border-bottom: 2px solid lightslategray;
+    }
+
+    tbody > tr:last-child {
+      border-bottom: 0px;
+    }
+
+    .slip {
+      align-items: center;
+      border: 1px solid lightslategray;
+    }
+
+    .slip > div {
+      padding: 0 10px;
+    }
+
+    .slip > div:first-child {
+      border-right: 1px solid lightslategray;
+    }
+    .slip-right {
+      padding-right:10px;
+    }
+
+    .slip-right > p {
+      display: flex;
+      justify-content:space-between;
+    }
+
+    .tds {
+      position: relative;
+      width: fit-content;
+      margin-top: 45px;
+    }
+
+    .tds::before {
+      position: absolute;
+      top: 0;
+      left: 110%;
+      content: '';
+      width: 150%;
+      height: 80%;
+      border-bottom: 1px solid lightslategray;
+    }
+
+    .details > p {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .info {
+      padding: 10px 0;
+    }
+
+    .summary {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="">
+    <div class="flex">
+      <div>
+      <img src="data:image/png;base64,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" height="100" width="150">
+        <h2>INVOICE</h2>
+        <p>Invoice number: {{.InvoiceID}}</p>
+      </div>
+      <div class="text-r">
+        <br><br>
+        <p><b>Berrybytes Pvt. Ltd</b></p>
+        <p>1st floor,</p>
+        <p>Prasiddhi Tower ,</p>
+        <p>Pulchowk Rd, Lalitpur 44600, Patan</p>
+        <p>PAN: AACCG0527D</p>
+      </div>
+    </div>
+    <div class="flex" style="align-items: baseline;">
+      <div class="" style="border-right: 1px solid lightslategray;">
+        <p><b>Bill To</b></p>
+        <p>{{.Name}}</p>
+        <p>{{.Company}}</p>
+        <p>{{.Street}} {{.PostalCode}}</p>
+        <p>{{.State}}</p>
+        <p>{{.Country}}</p>
+      </div>
+      <div class="details pl-5">
+        <p><b>Details</b></p>
+        <p><span>Invoice number</span> <span>{{.InvoiceID}}</span></p>
+        <p><span>Invoice date</span> <span>{{.CreatedDate}}</span></p>
+        <!-- <p><span>Billing ID</span><span>BillingID</span></p> -->
+        <!-- <p><span>Domain name</span><span>XYZ.com</span></p> -->
+      </div>
+    </div>
+    <div class="summary">
+      <p><b>Summary for {{.StartedDate}} - {{.EndedDate}}</b></p>
+      <hr>
+     <!-- <p>
+        <span>Sub-Total</span>
+        <span>${{.SubTotal}}</span>
+      </p>
+      <p>
+        <span>Tax (13%)</span>
+        <span>Tax</span>
+      </p>-->
+      <p style="display:flex;justify-content:space-between;">
+        <span style="font-size:20px;">Grand Total</span>
+        <span style="font-size:30px;">${{.Total}}</span>
+      </p>
+    </div>
+     <div>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">Projects</th>
+            <th align="left">Description</th>
+            <th align="left">Effective Days</th>
+            <th align="right">Rate (Rs.)</th>
+            <th align="right">Amount (Rs.)</th>
+          </tr>
+        </thead>
+        <tbody>
+        {{range .InvoiceItems}}
+          <tr>
+            <td>{{.Particular}}</td>
+            <td>Usage</td>
+            <td>{{.Days}}</td>
+            <td align="right">${{.Rate}}</td>
+            <td align="right">${{.Total}}</td>
+          </tr>
+            {{end}}
+          <tr >
+            <td colspan="2" rowspan="3"></td>
+            <td colspan="2" >Sub-Total</td>
+            <td colspan="1" align="right">${{.SubTotal}}</td>
+          </tr>{{if .Promo}}
+          <tr >
+            <td colspan="2" >${{.Promo}}</td>
+            <td align="right">${{.PromoAmt}}</td>
+          </tr>{{end}}{{if .Deduct}}
+          <tr >
+            <td colspan="2" >${{.Deduct}}</td>
+            <td align="right">${{.DeductAmt}}</td>
+          </tr>{{end}}
+          <tr >
+            <td colspan="2" >Total Amount</td>
+            <td align="right"><h2>${{.Total}}</h2></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-25">
+     <p style="line-height: 1.5;">
+        Tax should not be deducted on the GST component charged on the invoice as per circular no. 23 of 2017 dated 19 July 2017 issued by
+        the Central Board of Direct Taxes, Ministry of Finance, Govt of India.
+        You will be automatically charged for any amount due.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

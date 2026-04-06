@@ -1,0 +1,1605 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "01cloud Payments API",
+        "title": "01cloud Payments",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "Payment Support",
+            "email": "info@01cloud.com"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/payment/deduction": {
+            "post": {
+                "description": "Create a new Deduction with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Deduction"
+                ],
+                "summary": "Create a new Deduction",
+                "parameters": [
+                    {
+                        "description": "Create Deduction",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/doc.Deduction"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Deduction"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/deduction/{id}": {
+            "get": {
+                "description": "Get Deduction by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Deduction"
+                ],
+                "summary": "Get Deduction by id",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Deduction id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Deduction"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "Update a Deduction with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Deduction"
+                ],
+                "summary": "Update a Deduction",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Deduction id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update Deduction",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/doc.Deduction"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Deduction"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Delete a Deduction with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Deduction"
+                ],
+                "summary": "Delete a Deduction",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Deduction id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Deduction"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/init/{code}": {
+            "get": {
+                "description": "Get Payment Details",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Payment"
+                ],
+                "summary": "Get Payment Details",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "gateway code",
+                        "name": "code",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/invoice": {
+            "get": {
+                "description": "Get list of invoice",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "summary": "Get Invoice",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Invoice datestart",
+                        "name": "datestart",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Invoice dateend",
+                        "name": "dateend",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Invoice save",
+                        "name": "save",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Invoice"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/invoice/{id}": {
+            "get": {
+                "description": "Get Invoice by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "summary": "Get Invoice by id",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Invoice id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Invoice"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "Update a Invoice with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "summary": "Update a Invoice",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Invoice id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update Invoice",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/doc.Invoice"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Invoice"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Delete a Invoice with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "summary": "Delete a Invoice",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Invoice id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Invoice"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/invoiceitems": {
+            "get": {
+                "description": "Get list of InvoiceItems",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "InvoiceItems"
+                ],
+                "summary": "Get InvoiceItems",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/doc.InvoiceItems"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/invoiceitems/{id}": {
+            "get": {
+                "description": "Get InvoiceItems by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "InvoiceItems"
+                ],
+                "summary": "Get InvoiceItems by id",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "InvoiceItems id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.InvoiceItems"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "Update a InvoiceItems with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "InvoiceItems"
+                ],
+                "summary": "Update a InvoiceItems",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "InvoiceItems id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update InvoiceItems",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/doc.InvoiceItems"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.InvoiceItems"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Delete a InvoiceItems with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "InvoiceItems"
+                ],
+                "summary": "Delete a InvoiceItems",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "InvoiceItems id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/doc.InvoiceItems"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/invoices": {
+            "get": {
+                "description": "Invoices of 01cloud for admin",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "summary": "Invoices of 01cloud for admin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Status",
+                        "name": "status",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "User ID",
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Start Date",
+                        "name": "startdate",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "End Date",
+                        "name": "enddate",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Size",
+                        "name": "size",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Page",
+                        "name": "page",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search",
+                        "name": "search",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort-Column",
+                        "name": "sort-column",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort-Direction",
+                        "name": "sort-Direction",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/doc.Invoice"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/paymenthistory": {
+            "get": {
+                "description": "Get list of PaymentHistory",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentHistory"
+                ],
+                "summary": "Get PaymentHistory",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/doc.PaymentHistory"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/paymentsetting": {
+            "get": {
+                "description": "Get list of PaymentSetting",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentSetting"
+                ],
+                "summary": "Get PaymentSetting",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/doc.PaymentSetting"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a new PaymentSetting with the input paylod",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentSetting"
+                ],
+                "summary": "Create a new PaymentSetting",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "Create PaymentSetting",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/doc.PaymentSetting"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/doc.PaymentSetting"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/paymentsetting/{id}": {
+            "get": {
+                "description": "Get PaymentSetting by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentSetting"
+                ],
+                "summary": "Get PaymentSetting by id",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "PaymentSetting id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.PaymentSetting"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "Update a PaymentSetting with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentSetting"
+                ],
+                "summary": "Update a PaymentSetting",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "PaymentSetting id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update PaymentSetting",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/doc.PaymentSetting"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.PaymentSetting"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Delete a PaymentSetting with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentSetting"
+                ],
+                "summary": "Delete a PaymentSetting",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "PaymentSetting id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/doc.PaymentSetting"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/promocode": {
+            "get": {
+                "description": "Promocode of 01cloud for admin",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Promocode"
+                ],
+                "summary": "Promocode of 01cloud for admin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Status",
+                        "name": "status",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "User ID",
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Size",
+                        "name": "size",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Page",
+                        "name": "page",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search",
+                        "name": "search",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort-Column",
+                        "name": "sort-column",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort-Direction",
+                        "name": "sort-Direction",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.PromoCode"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a new PromoCode with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PromoCode"
+                ],
+                "summary": "Create a new PromoCode",
+                "parameters": [
+                    {
+                        "description": "Create PromoCode",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/doc.PromoCode"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/doc.PromoCode"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/promocode/{id}": {
+            "get": {
+                "description": "Get PromoCode by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PromoCode"
+                ],
+                "summary": "Get PromoCode by id",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "PromoCode id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.PromoCode"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "Update a PromoCode with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PromoCode"
+                ],
+                "summary": "Update a PromoCode",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "PromoCode id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update PromoCode",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/doc.PromoCode"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.PromoCode"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Delete a PromoCode with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PromoCode"
+                ],
+                "summary": "Delete a PromoCode",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "PromoCode id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/doc.PromoCode"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/threshold": {
+            "get": {
+                "description": "Get list of threshold",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Threshold"
+                ],
+                "summary": "Get Threshold",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/doc.Threshold"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a new Threshold with the input paylod",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Threshold"
+                ],
+                "summary": "Create a new Threshold",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "Create Threshold",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/doc.Threshold"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Threshold"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/threshold/{id}": {
+            "get": {
+                "description": "Get Threshold by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Threshold"
+                ],
+                "summary": "Get Threshold by id",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Threshold id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Threshold"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "Update a Threshold with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Threshold"
+                ],
+                "summary": "Update a Threshold",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Threshold id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update Threshold",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/doc.Threshold"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Threshold"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Delete a Threshold with the input payload",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Threshold"
+                ],
+                "summary": "Delete a Threshold",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "x-user-id",
+                        "name": "x-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Threshold id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Threshold"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment/transaction": {
+            "get": {
+                "description": "Transactions of 01cloud for admin",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Transaction"
+                ],
+                "summary": "Transactions of 01cloud for admin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "x-user-role",
+                        "name": "x-user-role",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Status",
+                        "name": "status",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "User ID",
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Start Date",
+                        "name": "startdate",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "End Date",
+                        "name": "enddate",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Size",
+                        "name": "size",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Page",
+                        "name": "page",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search",
+                        "name": "search",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort-Column",
+                        "name": "sort-column",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort-Direction",
+                        "name": "sort-Direction",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/doc.Transaction"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "doc.Deduction": {
+            "type": "object",
+            "properties": {
+                "country": {
+                    "type": "string"
+                },
+                "is_percent": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "integer"
+                }
+            }
+        },
+        "doc.Gateway": {
+            "type": "object",
+            "properties": {
+                "accesskey": {
+                    "type": "string"
+                },
+                "active": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "others": {
+                    "type": "string"
+                },
+                "secretkey": {
+                    "type": "string"
+                },
+                "token": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                }
+            }
+        },
+        "doc.Invoice": {
+            "type": "object",
+            "properties": {
+                "date": {
+                    "type": "string"
+                },
+                "deduction": {
+                    "$ref": "#/definitions/doc.Deduction"
+                },
+                "deduction_id": {
+                    "type": "integer"
+                },
+                "end_date": {
+                    "type": "string"
+                },
+                "invoice_items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/doc.InvoiceItems"
+                    }
+                },
+                "promo_code_id": {
+                    "type": "integer"
+                },
+                "promocode": {
+                    "$ref": "#/definitions/doc.PromoCode"
+                },
+                "start_date": {
+                    "type": "string"
+                },
+                "total_cost": {
+                    "type": "integer"
+                },
+                "user": {
+                    "$ref": "#/definitions/doc.User"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "doc.InvoiceItems": {
+            "type": "object",
+            "properties": {
+                "days": {
+                    "type": "integer"
+                },
+                "invoice": {
+                    "type": "integer"
+                },
+                "invoice_id": {
+                    "type": "integer"
+                },
+                "particular": {
+                    "type": "string"
+                },
+                "rate": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "user": {
+                    "$ref": "#/definitions/doc.User"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "doc.PaymentHistory": {
+            "type": "object",
+            "properties": {
+                "balance": {
+                    "type": "integer"
+                },
+                "credit": {
+                    "type": "integer"
+                },
+                "debit": {
+                    "type": "integer"
+                },
+                "invoice": {
+                    "$ref": "#/definitions/doc.Invoice"
+                },
+                "invoice_id": {
+                    "type": "integer"
+                },
+                "transaction": {
+                    "$ref": "#/definitions/doc.Transaction"
+                },
+                "transaction_id": {
+                    "type": "integer"
+                },
+                "user": {
+                    "$ref": "#/definitions/doc.User"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "doc.PaymentSetting": {
+            "type": "object",
+            "properties": {
+                "city": {
+                    "type": "string"
+                },
+                "country": {
+                    "type": "string"
+                },
+                "postal_code": {
+                    "type": "string"
+                },
+                "promocode": {
+                    "type": "string"
+                },
+                "state": {
+                    "type": "string"
+                },
+                "street": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/doc.User"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "doc.PromoCode": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "code": {
+                    "type": "integer"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "discount": {
+                    "type": "integer"
+                },
+                "expiry_date": {
+                    "type": "string"
+                },
+                "is_percent": {
+                    "type": "boolean"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "doc.Threshold": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "threshold_limit": {
+                    "type": "integer"
+                },
+                "user": {
+                    "type": "integer"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "doc.Transaction": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "gateway": {
+                    "$ref": "#/definitions/doc.Gateway"
+                },
+                "gateway_id": {
+                    "type": "integer"
+                },
+                "invoice": {
+                    "$ref": "#/definitions/doc.Invoice"
+                },
+                "invoice_id": {
+                    "type": "integer"
+                },
+                "mode": {
+                    "type": "string"
+                },
+                "pay_load": {
+                    "type": "string"
+                },
+                "ref_id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/doc.User"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "doc.User": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "company": {
+                    "type": "string"
+                },
+                "designation": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "is_admin": {
+                    "type": "boolean"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
