@@ -32,6 +32,8 @@ repos:
     hooks:
       - id: codespell
         files: ^.*\.(py|c|h|md|rst|yml|go|sh|sql|tf|yaml)$
+        # Spec Kit scripts are vendored from the specify CLI and overwritten on upgrade.
+        exclude: ^\.specify/scripts/
         args: ["--ignore-words-list", "hist,nd,attibutes,successs,datas,lama,orginization,succes,ded,occured,uniterrupted"]
 
   # ==========================================
