@@ -5,14 +5,14 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/BerryBytes/01cloud-payments/internal/models"
-	"github.com/BerryBytes/01cloud-payments/internal/util"
-	"github.com/BerryBytes/01cloud-payments/pkg/responses"
-	"io/ioutil"
 	"net/http"
 	"os"
 	"strconv"
 	"time"
+
+	"github.com/BerryBytes/01cloud-payments/internal/models"
+	"github.com/BerryBytes/01cloud-payments/internal/util"
+	"github.com/BerryBytes/01cloud-payments/pkg/responses"
 
 	"github.com/sirupsen/logrus"
 )
@@ -199,7 +199,7 @@ type Config struct {
 }
 
 func ReadConfigFile() (*Config, error) {
-	file, err := ioutil.ReadFile("/data/config.json")
+	file, err := os.ReadFile("/data/config.json")
 	if err != nil {
 		return nil, err
 	}
@@ -266,7 +266,7 @@ func (server *Server) AtDeletePaymentThresholdDay(user models.User, balance floa
 			logrus.Error("error sending request ::", err)
 			return err
 		}
-		resp.Body.Close()
+		_ = resp.Body.Close()
 	}
 	err = util.SendDeletionofAllResourceEmail(user.Email, balance)
 	if err != nil {

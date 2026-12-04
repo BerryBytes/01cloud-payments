@@ -57,5 +57,5 @@ func (server *Server) LoadCheckoutForm(w http.ResponseWriter, r *http.Request) {
 	logrus.Debug("stripe payment URL :: ", postUrl)
 	//http.Redirect(w, r, postUrl, http.StatusSeeOther)
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	_, _ = w.Write([]byte(fmt.Sprintf("<meta http-equiv='refresh' content='1;url=%s'/><h1 align='center'>Redirecting to stripe page</h1>", postUrl)))
+	_, _ = fmt.Fprintf(w, "<meta http-equiv='refresh' content='1;url=%s'/><h1 align='center'>Redirecting to stripe page</h1>", postUrl)
 }

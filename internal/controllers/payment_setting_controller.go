@@ -4,14 +4,15 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"net/http"
+	"strconv"
+	"time"
+
 	"github.com/BerryBytes/01cloud-payments/internal/models"
 	"github.com/BerryBytes/01cloud-payments/internal/models/doc"
 	"github.com/BerryBytes/01cloud-payments/internal/util"
 	"github.com/BerryBytes/01cloud-payments/pkg/responses"
-	"io/ioutil"
-	"net/http"
-	"strconv"
-	"time"
 
 	"github.com/gorilla/mux"
 )
@@ -32,7 +33,7 @@ func (server *Server) CreatePaymentSetting(w http.ResponseWriter, r *http.Reques
 		responses.ERROR(w, http.StatusInternalServerError, err)
 		return
 	}
-	body, err := ioutil.ReadAll(r.Body)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		responses.ERROR(w, http.StatusUnprocessableEntity, err)
 		return
@@ -116,7 +117,7 @@ func (server *Server) CreatePaymentSetting(w http.ResponseWriter, r *http.Reques
 }
 
 /*func (server *Server) SavePromoCode(w http.ResponseWriter, r *http.Request) {
-	body, err := ioutil.ReadAll(r.Body)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		responses.ERROR(w, http.StatusUnprocessableEntity, err)
 		return
@@ -221,7 +222,7 @@ func (server *Server) UpdatePaymentSetting(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	data, _ := server.DB.FindByUserIDPaymentSetting(uint(pid))
-	body, err := ioutil.ReadAll(r.Body)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		responses.ERROR(w, http.StatusUnprocessableEntity, err)
 		return

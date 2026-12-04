@@ -4,14 +4,15 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/BerryBytes/01cloud-payments/internal/models"
-	"github.com/BerryBytes/01cloud-payments/internal/util"
-	"github.com/BerryBytes/01cloud-payments/pkg/responses"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"os"
 	"strconv"
 	"time"
+
+	"github.com/BerryBytes/01cloud-payments/internal/models"
+	"github.com/BerryBytes/01cloud-payments/internal/util"
+	"github.com/BerryBytes/01cloud-payments/pkg/responses"
 
 	"github.com/gorilla/mux"
 	log "github.com/sirupsen/logrus"
@@ -162,7 +163,7 @@ func (server *Server) PaymentSuccess(w http.ResponseWriter, r *http.Request) {
 	}
 	log.Printf("Success payment again referer :: %s , payload :: %s", r.Referer(), r.Form.Encode())
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	_, _ = w.Write([]byte(fmt.Sprintf("<meta http-equiv='refresh' content='0;url=%s'/>", uiUrl)))
+	_, _ = fmt.Fprintf(w, "<meta http-equiv='refresh' content='0;url=%s'/>", uiUrl)
 }
 
 func (server *Server) PaymentFailure(w http.ResponseWriter, r *http.Request) {
@@ -194,7 +195,7 @@ func (server *Server) PaymentFailure(w http.ResponseWriter, r *http.Request) {
 	}
 	log.Printf("Failed payment again referer :: %s , payload :: %s", r.Referer(), r.Form.Encode())
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	_, _ = w.Write([]byte(fmt.Sprintf("<meta http-equiv='refresh' content='0;url=%s'/>", uiUrl)))
+	_, _ = fmt.Fprintf(w, "<meta http-equiv='refresh' content='0;url=%s'/>", uiUrl)
 }
 
 // // Exchange rate
@@ -235,7 +236,7 @@ func GetExchangeRate(force bool) ExchangeRate {
 	url := fmt.Sprintf("http://api.exchangeratesapi.io/v1/latest?access_key=%s&symbols=USD,INR,NPR", apiKey)
 	var err error
 	if resp, err := http.Get(url); err == nil {
-		if body, err := ioutil.ReadAll(resp.Body); err == nil {
+		if body, err := io.ReadAll(resp.Body); err == nil {
 			if err = json.Unmarshal(body, &exchangeRate); err == nil {
 				return exchangeRate
 			}
