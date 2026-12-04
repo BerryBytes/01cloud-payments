@@ -551,7 +551,7 @@ func TestFindAllDeductionAPI(t *testing.T) {
 			q := request.URL.Query()
 			q.Add("page", fmt.Sprintf("%d", tc.query.page))
 			q.Add("size", fmt.Sprintf("%d", tc.query.size))
-			q.Add("search", fmt.Sprintf(tc.query.query))
+			q.Add("search", tc.query.query)
 			request.URL.RawQuery = q.Encode()
 
 			server.Router.ServeHTTP(recorder, request)

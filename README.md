@@ -29,7 +29,7 @@ It is designed as a standalone HTTP service with PostgreSQL persistence and Swag
 
 ### Prerequisites
 
-- Go 1.15 or newer
+- Go 1.27 or newer
 - PostgreSQL
 - Docker, if you want to use the containerized workflow
 

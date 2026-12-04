@@ -4,26 +4,25 @@ import (
 	"bytes"
 	"fmt"
 	"html/template"
-	"io/ioutil"
 	"os"
 	"time"
 
 	"github.com/SebastiaanKlippert/go-wkhtmltopdf"
 )
 
-//pdf requestpdf struct
+// pdf requestpdf struct
 type RequestPdf struct {
 	body string
 }
 
-//new request to pdf function
+// new request to pdf function
 func NewRequestPdf(body string) *RequestPdf {
 	return &RequestPdf{
 		body: body,
 	}
 }
 
-//parsing template function
+// parsing template function
 func (r *RequestPdf) ParseTemplate(templateFileName string, data interface{}) error {
 
 	t, err := template.ParseFiles(templateFileName)
@@ -38,7 +37,7 @@ func (r *RequestPdf) ParseTemplate(templateFileName string, data interface{}) er
 	return nil
 }
 
-//generate pdf function
+// generate pdf function
 func (r *RequestPdf) GeneratePDF(pdfPath string) error {
 	t := time.Now().UnixNano()
 	invoicePath := os.Getenv("INVOICE_PATH")
@@ -47,14 +46,14 @@ func (r *RequestPdf) GeneratePDF(pdfPath string) error {
 	}
 	// write whole the body
 	tmp := fmt.Sprintf("%s/cache/%d.html", invoicePath, t)
-	err := ioutil.WriteFile(tmp, []byte(r.body), 0644)
+	err := os.WriteFile(tmp, []byte(r.body), 0644)
 	if err != nil {
 		return err
 	}
-	defer os.Remove(tmp)
+	defer func() { _ = os.Remove(tmp) }()
 	f, _ := os.Open(tmp)
 	if f != nil {
-		defer f.Close()
+		defer func() { _ = f.Close() }()
 	}
 	//wkhtmltopdf.SetPath(invoicePath + "/bin/wkhtmltopdf")
 	pdfg, err := wkhtmltopdf.NewPDFGenerator()

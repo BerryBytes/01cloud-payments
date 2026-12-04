@@ -2,7 +2,6 @@ package util
 
 import (
 	"fmt"
-	"io/ioutil"
 	"net/smtp"
 	"os"
 	"strings"
@@ -64,7 +63,7 @@ func SendEmail(to string, subject, body, caption, link string) error {
 func getMessageBody(template string) (string, error) {
 	path := os.Getenv("EMAIL_TEMPLATE_PATH")
 	effectivePath := path + template + ".tpl"
-	body, err := ioutil.ReadFile(effectivePath)
+	body, err := os.ReadFile(effectivePath)
 	if err != nil {
 		logrus.Error(err)
 		return "", err

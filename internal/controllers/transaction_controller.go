@@ -2,12 +2,13 @@ package controllers
 
 import (
 	"encoding/json"
+	"net/http"
+	"strconv"
+
 	"github.com/BerryBytes/01cloud-payments/internal/models"
 	"github.com/BerryBytes/01cloud-payments/internal/models/doc"
 	"github.com/BerryBytes/01cloud-payments/internal/util"
 	"github.com/BerryBytes/01cloud-payments/pkg/responses"
-	"net/http"
-	"strconv"
 )
 
 // func (server *Server) CreateTransaction(w http.ResponseWriter, r *http.Request) {

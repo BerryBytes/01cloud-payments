@@ -4,17 +4,18 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/BerryBytes/01cloud-payments/internal/models"
-	"github.com/BerryBytes/01cloud-payments/internal/models/doc"
-	u "github.com/BerryBytes/01cloud-payments/internal/pdfGenerator"
-	"github.com/BerryBytes/01cloud-payments/internal/util"
-	"github.com/BerryBytes/01cloud-payments/pkg/responses"
-	"io/ioutil"
+	"io"
 	"math"
 	"net/http"
 	"os"
 	"strconv"
 	"time"
+
+	"github.com/BerryBytes/01cloud-payments/internal/models"
+	"github.com/BerryBytes/01cloud-payments/internal/models/doc"
+	u "github.com/BerryBytes/01cloud-payments/internal/pdfGenerator"
+	"github.com/BerryBytes/01cloud-payments/internal/util"
+	"github.com/BerryBytes/01cloud-payments/pkg/responses"
 
 	"github.com/gorilla/mux"
 )
@@ -445,7 +446,7 @@ func (server *Server) UpdateInvoice(w http.ResponseWriter, r *http.Request) {
 		responses.ERROR(w, http.StatusNotFound, err)
 		return
 	}
-	body, err := ioutil.ReadAll(r.Body)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		responses.ERROR(w, http.StatusUnprocessableEntity, err)
 		return

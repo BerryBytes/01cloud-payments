@@ -1,4 +1,4 @@
-FROM golang:1.22-alpine AS base
+FROM golang:1.27.4-alpine AS base
 WORKDIR /app
 
 RUN apk add --no-cache git build-base
@@ -8,9 +8,9 @@ RUN go mod download
 
 COPY . .
 
-FROM golangci/golangci-lint:v1.64-alpine AS lint
-WORKDIR /app
-COPY --from=base /app /app
+FROM base AS lint
+# Built from source with the pinned Go toolchain so it can load go1.27 code.
+RUN go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
 RUN golangci-lint run --timeout=10m ./...
 
 FROM base AS test
@@ -23,7 +23,7 @@ COPY --from=test /app/cover.out /cover.out
 FROM base AS builder
 RUN CGO_ENABLED=0 GOOS=linux go build -o /app/01cloud-payments ./cmd/server/main.go
 
-FROM alpine:3.20 AS final
+FROM alpine:3.25 AS final
 WORKDIR /app
 
 RUN addgroup -S app && adduser -S app -G app
