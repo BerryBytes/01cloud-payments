@@ -1044,8 +1044,8 @@ func TestInvoiceFilterByStatusAPI(t *testing.T) {
 			q.Add("page", fmt.Sprintf("%d", tc.query.page))
 			q.Add("size", fmt.Sprintf("%d", tc.query.size))
 			q.Add("user_id", fmt.Sprintf("%d", tc.query.userid))
-			q.Add("status", fmt.Sprintf(tc.query.status))
-			q.Add("search", fmt.Sprintf(tc.query.query))
+			q.Add("status", tc.query.status)
+			q.Add("search", tc.query.query)
 			request.URL.RawQuery = q.Encode()
 
 			server.Router.ServeHTTP(recorder, request)

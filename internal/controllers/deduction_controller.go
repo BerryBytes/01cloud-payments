@@ -2,13 +2,14 @@ package controllers
 
 import (
 	"encoding/json"
+	"io"
+	"strconv"
+
 	"github.com/BerryBytes/01cloud-payments/internal/models"
 	"github.com/BerryBytes/01cloud-payments/internal/models/doc"
 	"github.com/BerryBytes/01cloud-payments/internal/util"
 	"github.com/BerryBytes/01cloud-payments/pkg/responses"
-	"strconv"
 
-	"io/ioutil"
 	"net/http"
 
 	"github.com/gorilla/mux"
@@ -24,7 +25,7 @@ import (
 // @Success 201 {object} doc.Deduction
 // @Router /payment/deduction [post]
 func (server *Server) CreateDeduction(w http.ResponseWriter, r *http.Request) {
-	body, err := ioutil.ReadAll(r.Body)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		responses.ERROR(w, http.StatusUnprocessableEntity, err)
 		return
@@ -161,7 +162,7 @@ func (server *Server) UpdateDeduction(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	body, err := ioutil.ReadAll(r.Body)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		responses.ERROR(w, http.StatusUnprocessableEntity, err)
 		return

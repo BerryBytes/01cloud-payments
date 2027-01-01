@@ -5,12 +5,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/BerryBytes/01cloud-payments/internal/models"
 	"log"
 	"math/rand"
 	"net/http"
 	"strconv"
-	"time"
+
+	"github.com/BerryBytes/01cloud-payments/internal/models"
 )
 
 type PayUGateway struct {
@@ -32,7 +32,6 @@ func (p *PayUGateway) GetForm(trans models.Transaction) (map[string]interface{},
 	merchantKey := fmt.Sprintf("%v", data["key"])
 	payuData := models.PayUPaymentRequest{}
 	userData := trans.User
-	rand.Seed(time.Now().Unix())
 	payuData.Txnid = fmt.Sprintf("%v", rand.Int31())
 	payuData.Amount = fmt.Sprintf("%v", trans.Amount)
 	payuData.Key = merchantKey

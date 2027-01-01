@@ -2,13 +2,14 @@ package controllers
 
 import (
 	"encoding/json"
+	"io"
+	"net/http"
+	"strconv"
+
 	"github.com/BerryBytes/01cloud-payments/internal/models"
 	"github.com/BerryBytes/01cloud-payments/internal/models/doc"
 	"github.com/BerryBytes/01cloud-payments/internal/util"
 	"github.com/BerryBytes/01cloud-payments/pkg/responses"
-	"io/ioutil"
-	"net/http"
-	"strconv"
 
 	"github.com/gorilla/mux"
 	log "github.com/sirupsen/logrus"
@@ -24,7 +25,7 @@ import (
 // @Success 201 {object} doc.Gateway
 // @Router /payment/gateway [post]
 func (server *Server) CreateGateway(w http.ResponseWriter, r *http.Request) {
-	body, err := ioutil.ReadAll(r.Body)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		responses.ERROR(w, http.StatusUnprocessableEntity, err)
 		return
@@ -186,7 +187,7 @@ func (server *Server) UpdateGateway(w http.ResponseWriter, r *http.Request) {
 		responses.ERROR(w, http.StatusInternalServerError, err)
 		return
 	}
-	body, err := ioutil.ReadAll(r.Body)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		responses.ERROR(w, http.StatusUnprocessableEntity, err)
 		return

@@ -3,13 +3,14 @@ package controllers
 import (
 	"encoding/json"
 	"errors"
+	"io"
+	"strconv"
+
 	"github.com/BerryBytes/01cloud-payments/internal/models"
 	"github.com/BerryBytes/01cloud-payments/internal/models/doc"
 	"github.com/BerryBytes/01cloud-payments/internal/util"
 	"github.com/BerryBytes/01cloud-payments/pkg/responses"
-	"strconv"
 
-	"io/ioutil"
 	"net/http"
 
 	"github.com/gorilla/mux"
@@ -25,7 +26,7 @@ import (
 // @Success 201 {object} doc.PromoCode
 // @Router /payment/promocode [post]
 func (server *Server) CreatePromoCode(w http.ResponseWriter, r *http.Request) {
-	body, err := ioutil.ReadAll(r.Body)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		responses.ERROR(w, http.StatusUnprocessableEntity, err)
 		return
@@ -190,7 +191,7 @@ func (server *Server) UpdatePromoCode(w http.ResponseWriter, r *http.Request) {
 		responses.ERROR(w, http.StatusInternalServerError, err)
 		return
 	}
-	body, err := ioutil.ReadAll(r.Body)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		responses.ERROR(w, http.StatusUnprocessableEntity, err)
 		return
